@@ -65,28 +65,45 @@ export default function Slide4Algorithms() {
   return (
     <section id="slide-4" style={styles.slide}>
       <div style={styles.grid} />
-      <div style={{ ...styles.inner, height:'88vh', display:'flex', flexDirection:'column', gap:'1rem', padding:'1rem 0' }}>
-
+      <div style={{
+        ...styles.inner,
+        height: '88vh',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '1rem',
+        padding: '2.5rem 0 1rem',
+        transform: 'translateY(35px)'
+      }}>
         {/* Header */}
         <div style={{ display:'flex', alignItems:'flex-end', justifyContent:'space-between', flexShrink:0 }}>
           <div>
-            {/* <div style={styles.eyebrow}>◈ Slide 05 / Machine Learning</div> */}
             <h2 style={{ fontFamily:'var(--display)', fontSize:'clamp(2.5rem,4.5vw,5rem)', lineHeight:.9 }}>
               ALGORITHM <span style={{ color:'var(--accent4)' }}>ARSENAL</span>
             </h2>
           </div>
-          <div style={{ fontFamily:'var(--mono)', fontSize:'.58rem', color:'var(--muted2)' }}>
+        </div>
+        
+        <div style={{
+          display: 'flex',
+          justifyContent: 'flex-end',
+          width: '100%',
+          marginBottom: '-56px'
+        }}>
+          <div style={{
+            fontFamily: 'var(--mono)',
+            fontSize: '.58rem',
+            color: 'var(--muted2)'
+          }}>
             Evaluated on: MAE · MSE · R²
           </div>
         </div>
-
         {/* Cards 4×2 */}
-        <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:'1rem', flex:0.8, alignContent:'start' }}>
+        <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:'1rem', flex:0.8, alignContent:'start', marginTop: '45px' }}>
           {ALGOS.map((a, i) => <AlgoCard key={a.name} algo={a} index={i} />)}
         </div>
 
         {/* Accuracy bars */}
-        <div style={{ ...styles.panel, padding:'1rem', flexShrink:0, marginTop:'.7rem' }}>
+        <div style={{ ...styles.panel, padding:'1rem', flexShrink:0, top:'-50px' }}>
           <div style={styles.eyebrow}>◈ MODEL ACCURACY COMPARISON (R² SCORE)</div>
           <div style={{ display:'flex', flexDirection:'column', gap:'.5rem' }}>
             {sorted.map(a => (

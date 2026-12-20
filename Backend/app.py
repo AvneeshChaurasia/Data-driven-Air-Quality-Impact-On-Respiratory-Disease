@@ -1,11 +1,16 @@
+import os
+import requests
+import numpy as np
+import joblib
+import pandas as pd
+
 from flask import Flask, request, jsonify
 from flask_sqlalchemy import SQLAlchemy
-import numpy as np, joblib, requests, os
-import pandas as pd
 from dotenv import load_dotenv
 from flask_cors import CORS
 from datetime import datetime
 import google.generativeai as genai
+
 from auth import auth, bcrypt
 
 load_dotenv()
@@ -15,11 +20,13 @@ CORS(app)
 bcrypt.init_app(app)
 app.register_blueprint(auth, url_prefix='/api')
 
+# ================== API KEYS ==================
 OPENWEATHER_API_KEY = os.getenv("OPENWEATHER_API_KEY")
 AQICN_TOKEN = os.getenv("AQICN_TOKEN")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
-genai.configure(api_key=GEMINI_API_KEY)
+if GEMINI_API_KEY:
+    genai.configure(api_key=GEMINI_API_KEY)
 
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///aqi_data.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
@@ -255,6 +262,110 @@ def generate_health_advice(city, predicted_aqi, pm25):
         print("Gemini Error:", e)
         return "No advice available"
 
+
+# ================== LIVE MAP DATA ==================
+@app.route("/api/map-data", methods=["GET"])
+def get_map_data():
+
+    lat = request.args.get("lat", type=float)
+    lon = request.args.get("lon", type=float)
+
+    # Validate coordinates
+    if lat is None or lon is None:
+        return jsonify({
+            "error": "Latitude and longitude are required"
+        }), 400
+
+    if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        return jsonify({
+            "error": "Invalid latitude or longitude"
+        }), 400
+
+    # Check API keys
+    if not AQICN_TOKEN or not OPENWEATHER_API_KEY:
+        return jsonify({
+            "error": "AQICN or OpenWeatherMap API key is missing"
+        }), 500
+
+    try:
+        # 1. Fetch AQI data from AQICN
+        aqi_response = requests.get(
+            f"https://api.waqi.info/feed/geo:{lat};{lon}/",
+            params={"token": AQICN_TOKEN},
+            timeout=15
+        )
+
+        aqi_response.raise_for_status()
+        aqi_result = aqi_response.json()
+
+        if aqi_result.get("status") != "ok":
+            return jsonify({
+                "error": "AQI data unavailable for this location"
+            }), 502
+
+        aqi_info = aqi_result.get("data", {})
+        iaqi = aqi_info.get("iaqi", {})
+
+        # 2. Fetch weather from OpenWeatherMap
+        weather_response = requests.get(
+            "https://api.openweathermap.org/data/2.5/weather",
+            params={
+                "lat": lat,
+                "lon": lon,
+                "appid": OPENWEATHER_API_KEY,
+                "units": "metric"
+            },
+            timeout=15
+        )
+
+        weather_response.raise_for_status()
+        weather_info = weather_response.json()
+
+        main = weather_info.get("main", {})
+        wind = weather_info.get("wind", {})
+        weather_description = weather_info.get("weather", [])
+
+        # 3. Prepare response for React
+        return jsonify({
+            "success": True,
+
+            "aqi": aqi_info.get("aqi"),
+
+            "air_quality": iaqi,
+
+            "weather": {
+                "temperature": main.get("temp"),
+                "feels_like": main.get("feels_like"),
+                "humidity": main.get("humidity"),
+                "wind_speed": wind.get("speed"),
+                "description": (
+                    weather_description[0].get("description")
+                    if weather_description else None
+                )
+            },
+
+            "coordinates": aqi_info.get("city", {}).get("geo")
+        }), 200
+
+    except requests.exceptions.Timeout:
+        return jsonify({
+            "error": "External API request timed out"
+        }), 504
+
+    except requests.exceptions.RequestException as e:
+        print("Map API request error:", e)
+
+        return jsonify({
+            "error": "Unable to fetch live AQI or weather data"
+        }), 502
+
+    except (ValueError, KeyError, TypeError) as e:
+        print("Map API response error:", e)
+
+        return jsonify({
+            "error": "Invalid response received from external API"
+        }), 502
+    
 # ================== ROUTE ==================
 @app.route("/predict", methods=["POST"])
 def predict():

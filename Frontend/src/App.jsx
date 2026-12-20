@@ -10,7 +10,7 @@ import Navbar from "./components/Navbar";
 import Slide1Hero       from './components/Hero';
 import Slide2Problem    from './components/2Problem';
 import SlidePrediction from './components/Prediction';
-import Slide4Maps       from './components/3Map';
+import Slide3Maps       from './components/3Map';
 import Slide5Algorithms from './components/4Algorithms';
 import Slide6CTA        from './components/5CTA';
 
@@ -27,13 +27,11 @@ export default function App() {
   const [loaderDone, setLoaderDone] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
 
-  // ✅ Loader
   useEffect(() => {
     const t = setTimeout(() => setLoaderDone(true), 1400);
     return () => clearTimeout(t);
   }, []);
 
-  // ✅ Observer ONLY on homepage
   useEffect(() => {
     if (location.pathname !== "/") return;
 
@@ -93,7 +91,7 @@ export default function App() {
             <main>
               <Slide1Hero />
               <Slide2Problem />
-              <Slide4Maps />
+              <Slide3Maps />
               <Slide5Algorithms />
               <Slide6CTA />
             </main>
