@@ -6,7 +6,7 @@ An AI-powered web application that analyzes air quality, predicts pollution leve
 
 **Explore the deployed application:**
 
-[Click Here to Open AQI Prediction Dashboard](PASTE_YOUR_LIVE_VERCEL_URL_HERE)
+[Click Here to Open AQI Prediction Dashboard](https://data-driven-air-quality-impact-on-r.vercel.app/)
 
 ## 📌 Project Overview
 
