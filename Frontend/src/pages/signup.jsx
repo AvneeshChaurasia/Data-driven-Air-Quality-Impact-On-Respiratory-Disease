@@ -27,7 +27,7 @@ function Signup() {
     try {
       setLoading(true);
 
-      await axios.post("http://127.0.0.1:5000/api/signup", {
+      await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/signup`, {
         username: form.username.trim(),
         email: form.email.trim().toLowerCase(), // ✅ normalize
         password: form.password

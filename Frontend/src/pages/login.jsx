@@ -27,7 +27,7 @@ function Login() {
       setLoading(true);
 
       const res = await axios.post(
-        "http://127.0.0.1:5000/api/login",
+        `${import.meta.env.VITE_API_BASE_URL}/api/login`,
         {
           identifier: form.identifier.trim(), // ✅ FIXED
           password: form.password

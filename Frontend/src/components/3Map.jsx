@@ -3,8 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
 import 'leaflet/dist/leaflet.css';
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:5000';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 const getAQIColor = (aqi) => {
   if (aqi <= 50) return '#00e400';
@@ -185,25 +184,6 @@ export default function Slide3Maps() {
       }
     };
 
-    // Get user's location; use Mumbai if permission is unavailable
-    // if (navigator.geolocation) {
-    //   navigator.geolocation.getCurrentPosition(
-    //     (position) => {
-    //       if (!cancelled) {
-    //         initializeMaps(
-    //           position.coords.latitude,
-    //           position.coords.longitude
-    //         );
-    //       }
-    //     },
-    //     () => {
-    //       if (!cancelled) initializeMaps(19.076, 72.877);
-    //     },
-    //     { enableHighAccuracy: true, timeout: 10000 }
-    //   );
-    // } else {
-    //   initializeMaps(19.076, 72.877);
-    // }
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         (position) => {
