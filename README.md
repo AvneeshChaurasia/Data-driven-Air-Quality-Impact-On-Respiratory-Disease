@@ -1,235 +1,197 @@
-# 🌍 Data-Driven Analysis of Air Quality Impact on Respiratory Disease
+# 🌍 Data-Driven Air Quality Impact on Respiratory Disease
 
-## 📌 Overview
+An AI-powered web application that analyzes air quality, predicts pollution levels using machine learning, and provides interactive environmental insights.
 
-This project focuses on analyzing how air quality affects respiratory diseases using a data-driven approach. It combines data analysis, machine learning, and visualization to understand patterns between environmental pollutants and health outcomes.
+## 🚀 Live Demo
 
-The system allows users to explore air quality data, understand its impact, and make predictions using trained models.
+**Explore the deployed application:**
 
----
+[Click Here to Open AQI Prediction Dashboard](PASTE_YOUR_LIVE_VERCEL_URL_HERE)
 
-## 🚀 Features
+## 📌 Project Overview
 
-* 🔐 User Authentication (Login & Signup)
-* 📊 Air Quality Data Analysis
-* 🤖 Machine Learning-based Prediction
-* 🗺️ Interactive Map Visualization
-* 📈 Data-driven Insights & Trends
-* 🎯 Clean and Responsive UI
+Air pollution is one of the major environmental challenges affecting public health. This project uses machine learning, data analysis, and interactive visualization to study air quality patterns and explore their potential impact on respiratory health.
 
----
+The application provides air quality predictions, real-time environmental information, and geographical visualizations through an interactive web dashboard.
 
-## 🏗️ Tech Stack
+## ✨ Key Features
 
-### Frontend:
+- 🔐 User Registration and Login
+- 🤖 Machine Learning-Based Air Quality Prediction
+- 📊 Interactive Dashboard and Data Visualization
+- 🌤️ Real-Time Weather Information
+- 🌍 Live Air Quality Monitoring
+- 🗺️ Interactive Air Quality Maps
+- 📈 Machine Learning Model Performance Comparison
+- 🧠 AI-Powered Environmental Insights
 
-* React.js
-* Tailwind CSS
+## 🧠 Machine Learning
 
-### Backend:
+Multiple machine learning algorithms are used to analyze and predict air quality.
 
-* Python (Flask)
+### Evaluation Metrics
 
-### Database:
+- Mean Absolute Error (MAE)
+- Mean Squared Error (MSE)
+- R² Score
 
-* SQLite
+## 🛠️ Technology Stack
 
-### Machine Learning:
+### Frontend
+- React.js
+- Vite
+- JavaScript
+- CSS
+- Axios
+- Leaflet
 
-* Regression Algorithms (Scikit-learn)
+### Backend
+- Python
+- Flask
+- REST API
+- SQLite
 
----
+### Machine Learning & Data Analysis
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- Matplotlib
+- Seaborn
 
-## 📂 Project Structure
+### Deployment
+- **Frontend:** Vercel
+- **Backend:** Render
+- **Version Control:** GitHub
 
-```
-AQI Project/
+### External APIs
+- OpenWeather API
+- AQICN API
+- Google Gemini API
+
+## 🏗️ Project Structure
+
+```text
+Data-Driven-Air-Quality-Impact-On-Respiratory-Disease/
 │
-├── Backend/
-    ├── app.py
-│   ├── auth.py
-│   ├── users.db
-│   └── instance/
-│       └── aqi_data.db
 ├── Frontend/
+│   ├── public/
 │   ├── src/
 │   │   ├── components/
 │   │   ├── pages/
 │   │   └── App.jsx
-│   └── .env
+│   ├── package.json
+│   └── vite.config.js
+│
+├── Backend/
+│   ├── app.py
+│   ├── requirements.txt
+│   └── models/
 │
 └── README.md
 ```
 
----
+## ⚙️ Installation and Setup
 
-## ⚙️ Installation & Setup
+### 1. Clone the Repository
 
-### 1️⃣ Clone the repository
-
-```
+```bash
 git clone https://github.com/Avneesh-Chaurasia/Data-driven-Air-Quality-Impact-On-Respiratory-Disease.git
+
 cd Data-driven-Air-Quality-Impact-On-Respiratory-Disease
 ```
 
----
+### 2. Backend Setup
 
-### 2️⃣ Backend Setup
-
-```
+```bash
 cd Backend
+
+python -m venv venv
+
+source venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+Create a `.env` file inside the Backend directory:
+
+```env
+OPENWEATHER_API_KEY=your_openweather_api_key
+AQICN_TOKEN=your_aqicn_token
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Run the backend:
+
+```bash
 python app.py
 ```
 
----
+Backend URL:
 
-### 3️⃣ Frontend Setup
-
+```text
+http://127.0.0.1:5000
 ```
+
+### 3. Frontend Setup
+
+Open another terminal:
+
+```bash
 cd Frontend
+
 npm install
+```
+
+Configure the frontend `.env` file:
+
+```env
+VITE_API_BASE_URL=http://127.0.0.1:5000
+```
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
 
----
+Open the local application at:
 
-## 📊 How It Works
-
-1. User logs into the system
-2. Air quality data is processed and analyzed
-3. Machine learning model predicts respiratory disease impact
-4. Results are visualized through UI components and maps
-
----
-
-## 📸 Screenshots
-
-### 🏠 Home Page
-![Home](Screenshot/Screenshot%20from%202026-05-04%2021-17-02.png)
-
-### 🔐 Prediction Page
-![Prediction](Screenshot/Screenshot%20from%202026-05-04%2021-17-32.png)
-
----
-
-## 🔒 Environment Variables
-
-Create a `.env` file in the Frontend directory and add:
-
-```
-REACT_APP_API_URL=your_backend_url
+```text
+http://localhost:5173
 ```
 
-⚠️ Do not upload `.env` files to GitHub.
+## 🌐 Deployment
 
----
+| Component | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| Source Code | GitHub |
 
-## 📦 Dependency Management Guide
+## 📊 Model Evaluation
 
-To ensure a clean and efficient development workflow, this project follows best practices for managing Python dependencies.
+| Metric | Description |
+|---|---|
+| MAE | Average absolute prediction error |
+| MSE | Average squared prediction error |
+| R² Score | Explains the variation captured by the model |
 
-### ⚠️ Common Mistake
+## 🔮 Future Improvements
 
-Using:
-
-```
-pip freeze > requirements.txt
-```
-
-This command captures **all installed packages** in your environment, including unnecessary ones from other projects.
-
----
-
-### ✅ Recommended Approach
-
-#### 1️⃣ Create a Virtual Environment
-
-```
-python -m venv venv
-source venv/bin/activate   # Linux / Mac
-```
-
----
-
-#### 2️⃣ Install Only Required Packages
-
-```
-pip install flask flask-cors flask-sqlalchemy flask-bcrypt pandas scikit-learn python-dotenv
-```
-
----
-
-#### 3️⃣ Generate Clean Requirements File
-
-##### 🔹 Basic Method
-
-```
-pip freeze > requirements.txt
-```
-
-##### 🔹 Better Method (Recommended)
-
-```
-pip install pipreqs
-pipreqs .
-```
-
----
-
-### 🚫 Files to Exclude from Git
-
-Add the following to your `.gitignore`:
-
-```
-.env
-*.db
-venv/
-node_modules/
-__pycache__/
-```
-
----
-
-### 🧠 Best Practices
-
-* Use a separate virtual environment for each project
-* Avoid unnecessary dependencies
-* Keep `requirements.txt` minimal and clean
-* Never upload sensitive files like `.env`
-
----
-
-## 🧠 Key Learnings
-
-- Built a full-stack application using Flask and React  
-- Implemented user authentication and database management  
-- Applied machine learning for real-world data analysis  
-- Learned proper dependency and project structure management  
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Feel free to fork the repository and submit a pull request.
-
----
-
-## 📜 License
-
-This project is open-source and available under the MIT License.
-
----
+- Improve prediction accuracy using advanced ML and DL algorithms.
+- Add historical air quality trend analysis.
+- Integrate additional environmental datasets.
+- Enhance geographical pollution visualization.
+- Add explainable AI using SHAP.
+- Provide personalized environmental insights.
 
 ## 👨‍💻 Author
 
 **Avneesh Chaurasia**
 
-* GitHub: https://github.com/Avneesh-Chaurasia
+- GitHub: [@Avneesh-Chaurasia](https://github.com/Avneesh-Chaurasia)
 
 ---
 
-## ⭐ Support
-
-If you like this project, give it a ⭐ on GitHub!
-
----
+⭐ If you find this project useful, don't forget to star the repository!
