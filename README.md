@@ -23,7 +23,7 @@ The application provides air quality predictions, real-time environmental inform
 
 ## 🧠 Machine Learning
 
-Multiple machine learning algorithms are used to analyze and predict air quality.
+Multiple machine learning algorithms are used to analyze, train, test and evaluate the models performance.
 
 ## 📊 Evaluation Metrics
 
@@ -156,14 +156,6 @@ Open the local application at:
 ```text
 http://localhost:5173
 ```
-
-## 🌐 Deployment
-
-| Component | Platform |
-|---|---|
-| Frontend | Vercel |
-| Backend | Render |
-| Source Code | GitHub |
 
 ## 📊 Model Evaluation
 
