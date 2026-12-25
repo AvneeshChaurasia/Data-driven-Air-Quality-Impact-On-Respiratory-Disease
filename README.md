@@ -25,45 +25,45 @@ The application provides air quality predictions, real-time environmental inform
 
 Multiple machine learning algorithms are used to analyze and predict air quality.
 
-### Evaluation Metrics
+## 📊 Evaluation Metrics
 
-- Mean Absolute Error (MAE)
-- Mean Squared Error (MSE)
-- R² Score
+![MAE](https://img.shields.io/badge/MAE-Mean_Absolute_Error-4C9AFF?style=for-the-badge)
+![MSE](https://img.shields.io/badge/MSE-Mean_Squared_Error-8B5CF6?style=for-the-badge)
+![R2](https://img.shields.io/badge/R%C2%B2-Score-10B981?style=for-the-badge)
 
 ## 🛠️ Technology Stack
 
-### Frontend
-- React.js
-- Vite
-- JavaScript
-- CSS
-- Axios
-- Leaflet
+### 🎨 Frontend
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![Axios](https://img.shields.io/badge/Axios-5A29E4?style=for-the-badge&logo=axios&logoColor=white)
+![Leaflet](https://img.shields.io/badge/Leaflet-199900?style=for-the-badge&logo=leaflet&logoColor=white)
 
-### Backend
-- Python
-- Flask
-- REST API
-- SQLite
+### ⚙️ Backend
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![REST API](https://img.shields.io/badge/REST_API-009688?style=for-the-badge)
 
-### Machine Learning & Data Analysis
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- Matplotlib
-- Seaborn
+### 🤖 Machine Learning & Data Analysis
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge)
+![Seaborn](https://img.shields.io/badge/Seaborn-4C72B0?style=for-the-badge)
 
-### Deployment
-- **Frontend:** Vercel
-- **Backend:** Render
-- **Version Control:** GitHub
+### 🚀 Deployment & Version Control
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+![Render](https://img.shields.io/badge/Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
 
-### External APIs
-- OpenWeather API
-- AQICN API
-- Google Gemini API
+### 🌐 External APIs
+![OpenWeather](https://img.shields.io/badge/OpenWeather-EB6E4B?style=for-the-badge)
+![AQICN](https://img.shields.io/badge/AQICN-4CAF50?style=for-the-badge)
+![Google Gemini](https://img.shields.io/badge/Google_Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
 
 ## 🏗️ Project Structure
 
