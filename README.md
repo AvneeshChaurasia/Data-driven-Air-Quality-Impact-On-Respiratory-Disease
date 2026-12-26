@@ -21,6 +21,20 @@ The application provides air quality predictions, real-time environmental inform
 - 📈 Machine Learning Model Performance Comparison
 - 🧠 AI-Powered Environmental Insights
 
+<table>
+  <tr>
+    <th align="center">Dashboard</th>
+    <th align="center">Result</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="./Screenshot/Screenshot from 2026-05-04 21-17-02.png" width="100%" />
+    </td>
+    <td align="center">
+      <img src="./Screenshot/Screenshot from 2026-05-04 21-17-32.png" width="100%" />
+    </td>
+  </tr>
+</table>
 ## 🧠 Machine Learning
 
 Multiple machine learning algorithms are used to analyze, train, test and evaluate the models performance.
