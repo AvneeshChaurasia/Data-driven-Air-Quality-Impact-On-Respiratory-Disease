@@ -36,7 +36,6 @@ The application provides air quality predictions, real-time environmental inform
     </td>
   </tr>
 </table>
----
 
 ## 🧠 Machine Learning
 
