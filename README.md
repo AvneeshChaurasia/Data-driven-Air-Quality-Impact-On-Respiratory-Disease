@@ -20,6 +20,7 @@ The application provides air quality predictions, real-time environmental inform
 - 🗺️ Interactive Air Quality Maps
 - 📈 Machine Learning Model Performance Comparison
 - 🧠 AI-Powered Environmental Insights
+---
 
 <table>
   <tr>
@@ -35,6 +36,8 @@ The application provides air quality predictions, real-time environmental inform
     </td>
   </tr>
 </table>
+---
+
 ## 🧠 Machine Learning
 
 Multiple machine learning algorithms are used to analyze, train, test and evaluate the models performance.
